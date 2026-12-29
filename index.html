@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<title>爱恋 · 冯先生的音乐空间</title>
+<meta name="description" content="听爱恋的原创歌曲，翻阅《人生来路》《人间值得》《星辰与远方》《中原渡》中的故事。">
+<link rel="icon" href="covers/artist.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="playlist.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<div id="glow"></div>
+<div class="shell">
+<header>
+<a class="home" href="https://fengyulu.cn/" aria-label="返回冯先生的主页"><i data-icon="arrow-left"></i><span>返回主页</span></a>
+<div class="brand"><img src="covers/artist.webp" alt="" width="36" height="36"><strong>爱恋</strong><span>原创音乐</span></div>
+<div class="actions">
+<button id="share"><i data-icon="link"></i><span>分享歌曲</span></button>
+<button id="open" aria-controls="library" aria-expanded="true"><i data-icon="playlist"></i>歌单</button>
+</div>
+</header>
+<main>
+<section class="stage" aria-label="播放区">
+<div class="record">
+<div class="art"><img id="art" alt=""></div>
+<div class="meta"><div><h1 id="title"></h1><p id="album"></p></div><button id="heart" aria-label="收藏"></button></div>
+</div>
+<section class="words" aria-label="歌词">
+<div class="cap"><b>歌词</b><button id="follow" aria-pressed="true">估算滚动</button></div>
+<div id="lyrics" tabindex="0" aria-label="歌词，滚动可自由浏览"></div>
+</section>
+</section>
+<div class="transport">
+<div class="progress"><time id="elapsed">0:00</time><input type="range" min="0" step="0.1" value="0" id="seek" aria-label="播放进度"><time id="duration"></time></div>
+<div class="controls">
+<button id="mode" aria-label="列表循环"></button>
+<div class="player"><button id="prev" aria-label="上一首" data-icon="player-skip-back"></button>
+<button id="play" aria-label="播放" data-icon="player-play"></button>
+<button id="next" aria-label="下一首" data-icon="player-skip-forward"></button></div>
+<div class="volume"><button id="mute" aria-label="静音" data-icon="volume"></button><input id="vol" aria-label="音量" type="range" min="0" max="1" step=".01" value=".8"></div>
+<button id="miniList" data-icon="playlist" aria-label="打开歌单"></button>
+</div>
+</div>
+<div id="shade" hidden></div>
+<aside id="library" aria-label="歌单">
+<div class="libHead"><h2>播放列表</h2><span id="count"></span><button id="close" aria-label="收起歌单" data-icon="x"></button></div>
+<div class="filters">
+<label><select id="filter" aria-label="选择专辑"><option value="">全部专辑</option></select><i data-icon="chevron-down"></i></label>
+<label class="search"><i data-icon="search"></i><input type="search" placeholder="搜索歌曲" id="query" aria-label="搜索歌曲"></label>
+</div>
+<div id="tracks"></div>
+</aside>
+</main>
+</div>
+<div id="msg" role="status" hidden></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<noscript>请允许浏览器运行 JavaScript 以播放歌曲。</noscript>
+</body></html>
